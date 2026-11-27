@@ -20,6 +20,8 @@ Image rendering & download
 
 
 ## Running the application
+- Git
+- Go (version specified in `go.mod`)
 
 Clone the repository
 ```bash
@@ -37,4 +39,4 @@ Run the backend server
 go run .
 ```
 
-Open localhost:8000 in a browser and test the functions. Image dimensions should be between 1 and 1024 (inclusive). Dimensions outside of this range will be turned to 512.
+Open http://localhost:8000 in a browser to generate and download textures. Valid dimensions are 1 to 1024 (inclusive); values outside this range fall back to 512.
