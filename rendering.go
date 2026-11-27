@@ -9,22 +9,29 @@ func generateMatrix(width, height int) []byte {
 		for x := range width {
 			idx := (y * width + x) * 4
 
-			// val := uint8((x + y) % 256)
-			// rd := rand.IntN(256)
-			r, g, b := singleRandom()
-			a := uint8(255)
+			r, g, b := allRandom()
 
 			buffer[idx] = r // R
 			buffer[idx + 1] = g // G
 			buffer[idx + 2] = b // B
-			buffer[idx + 3] = a // A (Opaque)
+			buffer[idx + 3] = uint8(255) // A (Opaque)
 		}
 	}
 
 	return buffer
 }
 
+// R, G, B are the same random integer
 func singleRandom() (uint8, uint8, uint8) {
 	r := uint8(rand.IntN(256))
 	return r, r, r
+}
+
+// R, G, B are different random integers
+func allRandom() (uint8, uint8, uint8) {
+	r := uint8(rand.IntN(256))
+	g := uint8(rand.IntN(256))
+	b := uint8(rand.IntN(256))
+
+	return r, g, b
 }

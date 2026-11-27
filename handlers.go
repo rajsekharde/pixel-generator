@@ -15,11 +15,11 @@ func getHealth(c *gin.Context) {
 func getMatrixBytes(c *gin.Context) {
 	width, err := strconv.Atoi(c.Query("width"))
 	if err != nil || width < 1 || width > 1024 {
-		width = 256
+		width = 512
 	}
 	height, err := strconv.Atoi(c.Query("height"))
 	if err != nil || height < 1 || height > 1024 {
-		height = 256
+		height = 512
 	}
 
 	buffer := generateMatrix(width, height)
