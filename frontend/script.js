@@ -1,6 +1,7 @@
 widthInput = document.getElementById('widthInput')
 heightInput = document.getElementById('heightInput')
 
+// fetch matrix byte array and render as a 2d canvas
 async function renderMatrix() {
     const width = Number(widthInput.value);
     const height = Number(heightInput.value);
@@ -30,3 +31,20 @@ async function renderMatrix() {
 
 document.getElementById('renderBtn').addEventListener('click', renderMatrix);
 renderMatrix();
+
+// download canvas contents as a PNG image
+document.getElementById('downloadBtn').addEventListener('click', () => {
+    const canvas = document.getElementById('view');
+    const width = canvas.width;
+    const height = canvas.height;
+
+    canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `texture-${width}x${height}.png`;
+        link.click();
+        URL.revokeObjectURL(url);
+    }, 'image/png');
+});
